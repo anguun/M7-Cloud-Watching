@@ -1,10 +1,6 @@
 # Prometheus Monitoring on a Google Cloud VM
 
-Cloud class assignment (UVU): add Prometheus monitoring to an existing Dockerized web app running on a Linux VM in the cloud.
-
-I extended my previous deployment (a containerized app called `student-app`) by running Prometheus in Docker on the same Google Cloud VM, then confirmed it was scraping metrics.
-
-## What's in this repo
+## What's in repo
 
 ```
 .
@@ -24,7 +20,7 @@ I extended my previous deployment (a containerized app called `student-app`) by 
 - Firewall rule allowing TCP 9090
 
 ```
-Your Computer
+My Computer
       |
    Cloud VM (GCP)
       |
@@ -39,7 +35,7 @@ Your Computer
 
 `prometheus/prometheus.yml`:
 
-```yaml
+```
 global:
   scrape_interval: 15s
 
@@ -59,8 +55,6 @@ This tells Prometheus to scrape itself every 15 seconds. The only target is `loc
 docker --version
 docker ps
 ```
-
-The `student-app` container needs to still be running before adding anything.
 
 ### 2. Create the config
 
@@ -157,11 +151,9 @@ The `prometheus` target is **UP**.
 
 ## What I Learned
 
-- **Monitoring** gives visibility into what a system is doing while it runs. The app shows what it does, Docker shows how it runs, and Prometheus shows how it's behaving.
-- **Prometheus** is a pull-based metrics system: it scrapes configured *targets* on an interval and stores the results as time series.
 - **PromQL** is how you query those metrics. `up` is a simple health check: `1` means the last scrape worked, `0` means it failed.
 - Mounting `prometheus.yml` into the container with `-v` lets me change the config on the host without rebuilding anything.
-- Cloud firewall rules should be scoped to a specific IP, not the whole internet.
+
 
 ## Cleanup
 
